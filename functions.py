@@ -8,8 +8,14 @@ def r_and_theta_calculation(x, y):
         theta = 0  # Default to 0° when undefined
     else:
         r = round(math.sqrt(x ** 2 + y ** 2), 2)
-        theta = math.degrees(math.atan2(y, x)) % 360  # Normalize theta to [0, 360)
+        theta = round(math.degrees(math.atan2(y, x)) % 360, 2)  # Normalize theta to [0, 360)
     return [r, theta]
+
+
+def others_to_exponential_form(r, theta):
+    theta = theta * 0.0174533
+
+    print(f"Z = {r}e^j{round(theta, 2)}")
 
 
 def input_values2():
@@ -37,6 +43,19 @@ def x_and_y_calculation(r, theta):
     return [x, y]
 
 
+def check_form():
+    form = input("Is your complex number in polar or Cartesian form? (polar/cartesian): ").strip().lower()
+    if form == "cartesian":
+        values1 = input_values2()  # Input Cartesian values
+        values2 = r_and_theta_calculation(values1[0], values1[1])  # Convert to polar
+        return values2
+    elif form == "polar":
+        values2 = input_values1()  # Input polar form values
+        return values2
+    else:
+        print("Invalid input format.")
+
+
 def input_values1():
     # Input polar form values
     r = float(input("Enter the value of r: "))
@@ -48,7 +67,7 @@ def power_calculation(r, theta):
     # Calculate the power of a complex number in polar form
     power = float(input("Enter the power: "))
     r = round(r ** power, 2)
-    theta = (theta * power) % 360
+    theta = round((theta * power) % 360, 2)
     return [r, theta]
 
 
